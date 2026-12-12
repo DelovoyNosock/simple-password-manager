@@ -1,4 +1,4 @@
-# Password Manager (переносимая сборка)
+# Password Manager 
 
 Консольный/GUI менеджер паролей на Python. Шифрование — **Fernet** (AES-128-CBC + HMAC),
 ключ из мастер-пароля — **scrypt**. Все пароли лежат в одном зашифрованном файле
@@ -57,22 +57,3 @@ export TK_LIBRARY=$HOME/.local/tkroot/usr/lib/tk8.6
 - `dist/PasswordManager/` — готовое приложение (не хранить в git, см. `.gitignore`).
 - `PasswordManager-linux-x86_64.tar.gz` — архив для распространения (в Releases).
 
-## Публикация на GitHub
-
-См. раздел «GitHub» в корневом README репозитория или выполните:
-
-```bash
-cd packaged
-printf 'build/\ndist/\n__pycache__/\npasswords.dat\n*.tar.gz\n*.bak\nvenv*/\n' > .gitignore
-git init
-git add .gitignore README.md password_manager.py password_manager_gui.py requirements.txt
-git commit -m "Password Manager: source + portable build"
-# создайте репозиторий на github.com, затем:
-git remote add origin git@github.com:<ВАШ_ЛОГИН>/<РЕПО>.git
-git branch -M main
-git push -u origin main
-```
-
-Готовый `PasswordManager-linux-x86_64.tar.gz` прикрепите в **Releases**
-(кнопка «Draft a new release» → прикрепить файл), а не коммитьте в репозиторий —
-бинарник тяжёлый (26 МБ), git он замедлит.
